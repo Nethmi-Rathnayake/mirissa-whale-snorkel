@@ -79,6 +79,8 @@ export const packages: TourPackage[] = [
       { src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1788870258/mirissa-whale-snorkel/whale-snorkeling-clip-7.mp4", label: "Out on the Boat" },
       { src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1788870295/mirissa-whale-snorkel/whale-snorkeling-clip-8.mp4", label: "Whale Sighting" },
       { src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1788870299/mirissa-whale-snorkel/whale-snorkeling-clip-9.mp4", label: "In the Water" },
+      { src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796277027/mirissa-whale-snorkel/whale-snorkeling-clip-10.mp4", label: "Swimming with Whales" },
+      { src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796277036/mirissa-whale-snorkel/whale-snorkeling-clip-11.mp4", label: "Whale Snorkeling Moments" },
     ],
     price: {
       kind: "tiered",
@@ -342,6 +344,11 @@ export const packages: TourPackage[] = [
     cardImageAlt: "A large pod of dolphins leaping together above the waves",
     heroImage: "/images/dolphin-pod-underwater.png",
     heroImageAlt: "A pod of dolphins swimming together underwater",
+    videos: [
+      { src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796276757/mirissa-whale-snorkel/dolphin-watching-clip-1.mp4", label: "Dolphins Off Mirissa" },
+      { src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796276870/mirissa-whale-snorkel/dolphin-watching-clip-2.mp4", label: "Dolphin Pod at Sea" },
+      { src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796276939/mirissa-whale-snorkel/dolphin-watching-clip-3.mp4", label: "Dolphins Alongside the Boat" },
+    ],
     price: {
       kind: "flat",
       price: 45,

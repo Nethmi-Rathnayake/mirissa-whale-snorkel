@@ -1,11 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Reveal from "./Reveal";
 import { packages } from "../lib/packages";
 
 const GALLERY_VIDEOS = [
+  {
+    src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796277027/mirissa-whale-snorkel/whale-snorkeling-clip-10.mp4",
+    alt: "Swimming with Whales",
+    span: "row-span-2",
+    category: "whale-snorkeling",
+  },
+  {
+    src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796277036/mirissa-whale-snorkel/whale-snorkeling-clip-11.mp4",
+    alt: "Whale Snorkeling Moments",
+    span: "",
+    category: "whale-snorkeling",
+  },
+  {
+    src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796276757/mirissa-whale-snorkel/dolphin-watching-clip-1.mp4",
+    alt: "Dolphins Off Mirissa",
+    span: "row-span-2",
+    category: "dolphin-watching",
+  },
+  {
+    src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796276870/mirissa-whale-snorkel/dolphin-watching-clip-2.mp4",
+    alt: "Dolphin Pod at Sea",
+    span: "",
+    category: "dolphin-watching",
+  },
+  {
+    src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1796276939/mirissa-whale-snorkel/dolphin-watching-clip-3.mp4",
+    alt: "Dolphins Alongside the Boat",
+    span: "",
+    category: "dolphin-watching",
+  },
   {
     src: "https://res.cloudinary.com/ehjp8bsp/video/upload/v1788869731/mirissa-whale-snorkel/discover-scuba-diving-clip-1.mp4",
     alt: "First Breath Underwater",
@@ -294,6 +324,60 @@ function interleaveMedia() {
 
 const GALLERY_ITEMS = interleaveMedia();
 
+// Tiles render at ~200-400px wide, so serve a small, compressed rendition
+// from Cloudinary instead of the full-size original.
+function cloudinaryVideoUrl(src: string) {
+  return src.replace("/video/upload/", "/video/upload/f_auto,q_auto:eco,w_640,c_limit/");
+}
+
+function cloudinaryPosterUrl(src: string) {
+  return src
+    .replace("/video/upload/", "/video/upload/so_0,f_jpg,q_auto,w_640,c_limit/")
+    .replace(/\.mp4$/, ".jpg");
+}
+
+// Loads and plays only while near the viewport, so the page doesn't pull
+// every clip at once.
+function GalleryVideo({ src, alt }: { src: string; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setActive(entry.isIntersecting),
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (active) {
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [active]);
+
+  return (
+    <video
+      ref={ref}
+      src={active ? cloudinaryVideoUrl(src) : undefined}
+      poster={cloudinaryPosterUrl(src)}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={alt}
+      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+    />
+  );
+}
+
 const FILTERS = [
   { slug: "all", label: "Show All" },
   ...packages.map((pkg) => ({ slug: pkg.slug, label: pkg.name })),
@@ -345,17 +429,7 @@ export default function GalleryGrid() {
             >
               <div className="group relative h-full w-full overflow-hidden rounded-2xl border border-border/60 bg-cream">
                 {item.type === "video" ? (
-                  <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label={item.alt}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  >
-                    <source src={item.src} type="video/mp4" />
-                  </video>
+                  <GalleryVideo src={item.src} alt={item.alt} />
                 ) : (
                   <Image
                     src={item.src}
